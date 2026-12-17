@@ -34,6 +34,7 @@ import {
 } from './polaroid';
 import { communityPicks, CommunityPick } from './gallery';
 import { sfx, AMBIENCE_INFO, AMBIENCE_ORDER, Ambience } from './audio';
+import { KeepAwake } from './wakelock';
 import {
   cancelReminder,
   countdownText,
@@ -1905,14 +1906,7 @@ function navButtons() {
     'ambience',
     '',
     `Ambience: ${AMBIENCE_INFO[amb].label} (tap for ${AMBIENCE_INFO[nextAmb].label})`,
-    () => {
-      const st = S.save.progress.settings;
-      st.ambience = nextAmb;
-      sfx.setAmbience(st.ambience); // runs inside the click, so it can resume audio on phones
-      toast(AMBIENCE_TOAST[st.ambience]);
-      void saveProgress(S.save.progress);
-      navButtons();
-    },
+    () => chooseAmbience(nextAmb, true),
     'amb-btn' + (amb !== 'off' ? ' active' : ''),
   );
   ab.innerHTML = `<span>${AMBIENCE_INFO[amb].icon}</span><span class="amb-label">${AMBIENCE_INFO[amb].label}</span>`;
@@ -2104,6 +2098,46 @@ function dismissTitle() {
 }
 // Every gesture (pointer, touch, click, key) unlocks/resumes Web Audio; needed on phones.
 sfx.installUnlock();
+
+/** The one place ambience changes: the dock button and the media play/pause keys. */
+function chooseAmbience(a: Ambience, fromTap: boolean) {
+  const st = S.save.progress.settings;
+  st.ambience = a;
+  sfx.setAmbience(a); // inside a click, this can also resume audio on phones
+  if (fromTap) toast(AMBIENCE_TOAST[a]);
+  void saveProgress(S.save.progress);
+  navButtons();
+  keepAwake.update();
+}
+sfx.onAmbienceRequest = (a) => chooseAmbience(a, false);
+
+// Keep the screen awake while decorating (always with an ambience on; otherwise until
+// 2 minutes after the last touch), so the music isn't cut off by the screen locking.
+let hostPaused = false;
+const keepAwake = new KeepAwake(
+  () => S.started,
+  () => S.save?.progress.settings.ambience !== 'off',
+  () => hostPaused,
+);
+
+// RUN.world host lifecycle: overlays and app switches pause audio and the wake lock.
+try {
+  RundotGameAPI.lifecycles.onPause(() => {
+    hostPaused = true;
+    sfx.pause(true);
+    keepAwake.update();
+  });
+  RundotGameAPI.lifecycles.onResume(() => {
+    hostPaused = false;
+    sfx.resume(true);
+    keepAwake.update();
+  });
+  RundotGameAPI.lifecycles.onSleep(() => {
+    if (saveTimer) saveOpenFloor();
+  });
+} catch {
+  /* lifecycles unavailable (plain web preview) */
+}
 window.addEventListener('pointerdown', () => dismissTitle(), { capture: true });
 
 function esc(s: string) {
@@ -2472,12 +2506,16 @@ async function boot() {
   setInterval(tickCountdowns, 15000);
   // The saved ambience starts on the first gesture (browsers block audio before one).
   sfx.ambience = st.ambience;
+  if (st.ambience !== 'off') sfx.lastAmbience = st.ambience;
+  sfx.mediaHints();
+  keepAwake.install();
   requestAnimationFrame(frame);
   if (import.meta.env.DEV)
     (window as unknown as Record<string, unknown>).__nook = {
       S,
       R,
       sfx,
+      keepAwake,
       refreshUI,
       openDaily,
       openLoft,

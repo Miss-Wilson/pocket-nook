@@ -28,6 +28,7 @@ None of it ships in `dist/`.
 | `src/room.ts`                | `Room` model: occupancy, placement checks, rotation, harmony-rule evaluation, save/load of layouts                                                                                                           |
 | `src/iso.ts`                 | `View`: world ↔ screen projection and fitting the room to the canvas                                                                                                                                         |
 | `src/render.ts`              | Canvas drawing: room shell, depth sorting, lighting, item thumbnails, room previews, animated pets, seasonal accents                                                                                         |
+| `src/wakelock.ts`            | Screen Wake Lock while in a room (always with ambience on, otherwise until 2 min after the last touch); re-acquired when the tab is visible again                                                            |
 | `src/polaroid.ts`            | Polaroid frames and filters: draws the styled card (and the JPEG used for sharing) from a snapshot                                                                                                           |
 | `src/gallery.ts`             | Community Picks: 3 seeded layouts of today's daily room, built offline                                                                                                                                       |
 | `src/shapes.ts`              | Procedural drawing for each `shape` named in `items.json`                                                                                                                                                    |
@@ -126,6 +127,8 @@ Every player gets the same room on the same date (`todayKey()`, local `YYYY-MM-D
   - Rain: filtered noise, band-limited to 800–3500 Hz.
   - Lo-fi and Music Box: notes come from a lookahead scheduler (`runScheduler`). It ticks every 50 ms, schedules 0.3 s ahead on `ctx.currentTime`, and skips missed steps after a stall instead of bursting.
   - Every source goes through `track()` and every effect node into `nodes`, so `stopAmbience` can fade out and disconnect everything. Envelopes (`env()`) ramp from and to near-zero to avoid clicks.
+- **Screen off / tab hidden / host pause** (`pause()` / `resume()`, also wired to SDK `lifecycles.onPause` / `onResume`): fade out, then suspend the context. On return (visible, or the next tap), the ambience is rebuilt once from scratch while the output is still faded down (`needsRestart`), so loops never stack.
+- **Media hints** (`mediaHints()`, feature-detected): `navigator.audioSession.type` is `playback` while an ambience plays and `ambient` when off (iOS 16.4+); `navigator.mediaSession` shows "Pocket Nook Ambience" with play/pause routed to the same `chooseAmbience` as the dock button.
   - To add a mode: extend `Ambience`, `AMBIENCE_ORDER`, `AMBIENCE_INFO`, `AMB_LEVEL`, and `AMBIENCE_TOAST` in `main.ts`, then use the same scheduler, `track()` and `nodes` pattern.
 
 ## Isometric invariants (read before editing `room.ts`, `render.ts`, `iso.ts`)

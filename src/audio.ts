@@ -50,6 +50,14 @@ class Sfx {
   private unlockedOnce = false;
   private outDown = false;
   private hideTimer = 0;
+  /** Set when audio was paused or interrupted: the ambience is rebuilt fresh on return. */
+  private needsRestart = false;
+  /** The RUN.world host overlaid the game (SDK lifecycles.onPause): stay quiet until onResume. */
+  private hostPaused = false;
+  /** Last non-off ambience, so the media "play" button knows what to bring back. */
+  lastAmbience: Exclude<Ambience, 'off'> = 'musicbox';
+  /** Asks the game to switch ambience (so it can save the setting and update its button). */
+  onAmbienceRequest: ((a: Ambience) => void) | null = null;
 
   /**
    * Listen to every kind of user gesture for the whole session. Mobile browsers
@@ -62,21 +70,37 @@ class Sfx {
       window.addEventListener(ev, handler, { capture: true, passive: true });
     }
     document.addEventListener('visibilitychange', () => {
-      const ctx = this.ctx;
-      if (!ctx) return;
-      if (document.hidden) {
-        // Fade out, then pause the clock: no throttled-timer gaps or catch-up bursts in the background.
-        this.fadeOut();
-        clearTimeout(this.hideTimer);
-        this.hideTimer = window.setTimeout(() => {
-          if (document.hidden && ctx.state === 'running') void ctx.suspend().catch(() => undefined);
-        }, 160);
-      } else {
-        clearTimeout(this.hideTimer);
-        this.unlock(); // may need the next tap on iOS; the gesture handlers retry
-      }
+      if (document.hidden) this.pause();
+      else this.resume(); // may need the next tap on iOS; the gesture handlers retry
     });
-    window.addEventListener('pageshow', () => this.unlock());
+    window.addEventListener('pageshow', () => this.resume());
+    window.addEventListener('pagehide', () => this.pause());
+  }
+
+  /**
+   * Screen off, tab hidden or host overlay. Fade out, then pause the clock: no
+   * throttled-timer gaps or catch-up bursts in the background. The ambience is
+   * rebuilt from scratch when we come back (see onRunning).
+   */
+  pause(fromHost = false) {
+    if (fromHost) this.hostPaused = true;
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.needsRestart = true;
+    this.fadeOut();
+    clearTimeout(this.hideTimer);
+    this.hideTimer = window.setTimeout(() => {
+      if ((document.hidden || this.hostPaused) && ctx.state === 'running')
+        void ctx.suspend().catch(() => undefined);
+    }, 160);
+  }
+
+  /** Back to visible / host resumed. Browsers may still want a tap; the gesture handlers retry. */
+  resume(fromHost = false) {
+    if (fromHost) this.hostPaused = false;
+    if (document.hidden || this.hostPaused) return;
+    clearTimeout(this.hideTimer);
+    this.unlock();
   }
 
   /** Create/resume the context. Safe to call often; must run inside a gesture the first time. */
@@ -94,7 +118,7 @@ class Sfx {
       this.build();
     }
     const ctx = this.ctx;
-    if (document.hidden) return;
+    if (document.hidden || this.hostPaused) return;
     const state = ctx.state as string; // iOS can report 'interrupted'
     if (state !== 'running') {
       void ctx.resume().then(
@@ -119,8 +143,15 @@ class Sfx {
   }
 
   private onRunning() {
-    if (!this.ctx || this.ctx.state !== 'running') return;
+    if (!this.ctx || this.ctx.state !== 'running' || document.hidden || this.hostPaused) return;
     this.unlockedOnce = true;
+    if (this.needsRestart) {
+      // Rebuild the ambience while the output is still faded down: old loops stop,
+      // a single fresh controller starts and fades in. Runs once per return, so
+      // repeated resume/tap/statechange calls can't stack loops.
+      this.needsRestart = false;
+      if (this.amb) this.stopAmbience(0.05);
+    }
     if (this.outDown) {
       // Back from an interruption: glide the volume back instead of jumping.
       this.outDown = false;
@@ -175,7 +206,8 @@ class Sfx {
     ctx.onstatechange = () => {
       const st = ctx.state as string;
       if (st === 'running') this.onRunning();
-      else if (st !== 'closed' && !document.hidden) {
+      else if (st !== 'closed' && !document.hidden && !this.hostPaused) {
+        this.needsRestart = true;
         this.fadeOut();
         void ctx.resume().then(
           () => this.onRunning(),
@@ -206,6 +238,67 @@ class Sfx {
       for (let i = 0; i < fade; i++) d[len - fade + i] = d[i]!;
     }
   }
+
+  /**
+   * Media hints, all optional and feature-detected:
+   * - iOS 16.4+ `navigator.audioSession`: 'playback' while an ambience plays, so it is
+   *   treated as media rather than UI sound; 'ambient' when off, so taps respect the
+   *   silent switch.
+   * - `navigator.mediaSession`: "Pocket Nook Ambience" with play/pause wired to the
+   *   ambience toggle (lock screen, headphones, notification shade where supported).
+   */
+  mediaHints() {
+    const on = this.ambience !== 'off';
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    try {
+      if (nav.audioSession) {
+        const want = on ? 'playback' : 'ambient';
+        if (nav.audioSession.type !== want) nav.audioSession.type = want;
+      }
+    } catch {
+      /* unsupported */
+    }
+    const ms = 'mediaSession' in navigator ? navigator.mediaSession : null;
+    if (!ms) return;
+    try {
+      if (typeof MediaMetadata !== 'undefined' && !ms.metadata) {
+        ms.metadata = new MediaMetadata({
+          title: 'Pocket Nook Ambience',
+          artist: 'Pocket Nook',
+          artwork: [
+            {
+              src: new URL('thumbnail.jpg', document.baseURI).href,
+              sizes: '512x512',
+              type: 'image/jpeg',
+            },
+          ],
+        });
+      }
+      ms.playbackState = on ? 'playing' : 'paused';
+      if (!this.mediaWired) {
+        this.mediaWired = true;
+        const ask = (a: Ambience) => {
+          if (this.onAmbienceRequest) this.onAmbienceRequest(a);
+          else this.setAmbience(a);
+        };
+        const handlers: [MediaSessionAction, () => void][] = [
+          ['play', () => ask(this.lastAmbience)],
+          ['pause', () => ask('off')],
+          ['stop', () => ask('off')],
+        ];
+        for (const [action, fn] of handlers) {
+          try {
+            ms.setActionHandler(action, fn);
+          } catch {
+            /* action not supported here */
+          }
+        }
+      }
+    } catch {
+      /* unsupported */
+    }
+  }
+  private mediaWired = false;
 
   setMuted(m: boolean) {
     this.muted = m;
@@ -386,6 +479,8 @@ class Sfx {
   /** Choose an ambience. Call from the toggle's click so it can also resume audio. */
   setAmbience(a: Ambience) {
     this.ambience = a;
+    if (a !== 'off') this.lastAmbience = a;
+    this.mediaHints();
     if (this.ctx && this.ctx.state === 'running') this.startAmbience();
     // Resumes the context inside the gesture; the ambience starts once it is running.
     this.unlock();
