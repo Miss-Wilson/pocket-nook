@@ -1,0 +1,1319 @@
+{
+  "welcome": {
+    "id": "welcome",
+    "name": "Welcome Nook",
+    "size": 5,
+    "wallHeight": 4,
+    "theme": "day",
+    "scripted": true,
+    "anchors": [
+      {
+        "itemId": "woven_rug",
+        "x": 1,
+        "y": 1,
+        "rot": 0
+      },
+      {
+        "itemId": "window",
+        "wall": "L",
+        "u": 2,
+        "v": 1
+      }
+    ],
+    "items": [
+      {
+        "itemId": "armchair",
+        "hintText": "Drag the armchair onto a softly glowing tile"
+      },
+      {
+        "itemId": "bookshelf",
+        "spawnRot": 1,
+        "hintText": "Tap a placed item to rotate it"
+      },
+      {
+        "itemId": "side_table",
+        "hintText": "Some furniture has a top that can hold little things"
+      },
+      {
+        "itemId": "teacup",
+        "hintText": "Drop the teacup onto the glowing tabletop"
+      },
+      {
+        "itemId": "reading_lamp",
+        "hintText": "A Harmony Hint appeared. Try it for a Cozy Star!",
+        "revealHint": 0
+      },
+      {
+        "itemId": "sleeping_cat",
+        "hintText": "Find a snug spot for the cat"
+      }
+    ],
+    "harmony": [
+      {
+        "type": "near",
+        "a": "reading_lamp",
+        "b": "armchair",
+        "dist": 1,
+        "text": "Place near the armchair for a Cozy Star"
+      },
+      {
+        "type": "on",
+        "a": "teacup",
+        "b": "tag:table",
+        "text": "Tea tastes better on a table"
+      },
+      {
+        "type": "onRug",
+        "a": "sleeping_cat",
+        "text": "Cats adore a soft rug"
+      }
+    ]
+  },
+  "daily": {
+    "size": 8,
+    "wallHeight": 4,
+    "names": [
+      "Maple Reading Nook",
+      "Cinnamon Study",
+      "Sunroom Alcove",
+      "Amber Loft",
+      "Birch Reading Corner",
+      "Cloudberry Nook",
+      "Sage Morning Loft",
+      "Terracotta Tea Room",
+      "Indigo Night Den",
+      "Honey Window Corner",
+      "Fern & Fable Study",
+      "Quiet Kettle Room",
+      "Lantern Attic",
+      "Woolly Sunday Den",
+      "Pebble Path Parlor",
+      "Juniper Hideaway",
+      "Rainy Window Desk",
+      "Chamomile Corner",
+      "Hearthside Snug",
+      "Willow Bay Window",
+      "Clover Tea Nook",
+      "Moonlit Garret",
+      "Plum Blossom Parlor",
+      "Oatmilk Lounge",
+      "Pinecone Cabin Room",
+      "Lavender Linen Room",
+      "Driftwood Den",
+      "Biscuit & Blanket Nook",
+      "Starling Attic",
+      "Marmalade Morning Room"
+    ],
+    "palettes": [
+      {
+        "id": "classic",
+        "day": {
+          "wallL": "#F3E6D4",
+          "wallR": "#EADAC4",
+          "wainscot": "#C9D3C2",
+          "trim": "#A87C5C",
+          "floor": "#D9B394"
+        },
+        "night": {
+          "wallL": "#3A4462",
+          "wallR": "#323B56",
+          "wainscot": "#2C354D",
+          "trim": "#232A3D",
+          "floor": "#9C7A62"
+        }
+      },
+      {
+        "id": "rose_clay",
+        "day": {
+          "wallL": "#F6E4DC",
+          "wallR": "#EEDACF",
+          "wainscot": "#E2B3A6",
+          "trim": "#B8614A",
+          "floor": "#D8A98A",
+          "golden": "255,190,150",
+          "goldenK": 0.2
+        },
+        "night": {
+          "wallL": "#4B3F5C",
+          "wallR": "#423751",
+          "wainscot": "#34293F",
+          "trim": "#2A2133",
+          "floor": "#8E6E66"
+        }
+      },
+      {
+        "id": "sage_garden",
+        "day": {
+          "wallL": "#EEF1E4",
+          "wallR": "#E3E8D6",
+          "wainscot": "#A9C49A",
+          "trim": "#6F8C6B",
+          "floor": "#D6B48E",
+          "golden": "255,222,150",
+          "goldenK": 0.18
+        },
+        "night": {
+          "wallL": "#34463F",
+          "wallR": "#2D3D37",
+          "wainscot": "#24332D",
+          "trim": "#1C2823",
+          "floor": "#8A7560"
+        }
+      },
+      {
+        "id": "honey_oak",
+        "day": {
+          "wallL": "#F6EAD0",
+          "wallR": "#EEDDBD",
+          "wainscot": "#D9B37A",
+          "trim": "#8A5F45",
+          "floor": "#C99B72",
+          "golden": "255,170,80",
+          "goldenK": 0.26
+        },
+        "night": {
+          "wallL": "#463A33",
+          "wallR": "#3D322C",
+          "wainscot": "#2F2621",
+          "trim": "#241C18",
+          "floor": "#85664E"
+        }
+      },
+      {
+        "id": "slate_blue",
+        "day": {
+          "wallL": "#E8EBEF",
+          "wallR": "#DDE2E8",
+          "wainscot": "#AFC0CC",
+          "trim": "#5B6170",
+          "floor": "#CDB59C",
+          "golden": "230,220,255",
+          "goldenK": 0.18
+        },
+        "night": {
+          "wallL": "#2F3A4E",
+          "wallR": "#283244",
+          "wainscot": "#1F2737",
+          "trim": "#181E2B",
+          "floor": "#7A6A62"
+        }
+      },
+      {
+        "id": "linen_cream",
+        "day": {
+          "wallL": "#FBF4E6",
+          "wallR": "#F3EAD7",
+          "wainscot": "#E0CDB0",
+          "trim": "#B99470",
+          "floor": "#E4C7A6",
+          "golden": "255,214,150",
+          "goldenK": 0.18
+        },
+        "night": {
+          "wallL": "#3F3B4A",
+          "wallR": "#37333F",
+          "wainscot": "#2C2833",
+          "trim": "#221F28",
+          "floor": "#8F7765"
+        }
+      },
+      {
+        "id": "lavender_dusk",
+        "day": {
+          "wallL": "#F1EAF2",
+          "wallR": "#E8DFEA",
+          "wainscot": "#C7B5CF",
+          "trim": "#7C6A9E",
+          "floor": "#D9B8A0",
+          "golden": "240,200,255",
+          "goldenK": 0.2
+        },
+        "night": {
+          "wallL": "#3D3650",
+          "wallR": "#352F47",
+          "wainscot": "#2A253A",
+          "trim": "#201C2D",
+          "floor": "#87707A"
+        }
+      }
+    ],
+    "rugs": ["woven_rug", "round_rug", "sunrise_rug", "amber_rug", "rose_rug", "indigo_round_rug"],
+    "holders": [
+      "coffee_table",
+      "writing_desk",
+      "dresser",
+      "side_table",
+      "stool",
+      "sage_side_table",
+      "oak_desk"
+    ],
+    "seats": [
+      "armchair",
+      "sofa",
+      "day_bed",
+      "floor_cushion",
+      "linen_armchair",
+      "leather_armchair",
+      "slate_sofa"
+    ],
+    "extras": [
+      "bookshelf",
+      "potted_plant",
+      "reading_lamp",
+      "potted_plant",
+      "floor_cushion",
+      "amber_lamp"
+    ],
+    "surface": [
+      "teacup",
+      "succulent",
+      "book_stack",
+      "candle",
+      "record_player",
+      "flower_vase",
+      "morning_mug",
+      "study_mug",
+      "daisy_pot"
+    ],
+    "wall": [
+      "painting",
+      "wall_clock",
+      "hanging_plant",
+      "wall_shelf",
+      "study_clock",
+      "dusk_painting",
+      "sage_wall_shelf"
+    ],
+    "ruleTemplates": [
+      {
+        "type": "near",
+        "a": "reading_lamp",
+        "b": "tag:seat",
+        "dist": 1,
+        "text": "A lamp beside a seat makes a reading spot"
+      },
+      {
+        "type": "near",
+        "a": "tag:plant",
+        "b": "tag:window",
+        "dist": 1,
+        "text": "Plants want to be close to the window"
+      },
+      {
+        "type": "on",
+        "a": "tag:tea",
+        "b": "tag:table",
+        "text": "Tea belongs on a table"
+      },
+      {
+        "type": "on",
+        "a": "candle",
+        "b": "tag:table",
+        "text": "Set the candle on a surface"
+      },
+      {
+        "type": "on",
+        "a": "record_player",
+        "b": "dresser",
+        "text": "The record player sings on the dresser"
+      },
+      {
+        "type": "onRug",
+        "a": "sleeping_cat",
+        "text": "Cats adore a soft rug"
+      },
+      {
+        "type": "onRug",
+        "a": "tag:seat",
+        "text": "Put a seat on the rug"
+      },
+      {
+        "type": "wallAbove",
+        "a": "tag:art",
+        "b": "tag:seat",
+        "text": "Hang some art above a seat"
+      },
+      {
+        "type": "near",
+        "a": "bookshelf",
+        "b": "tag:seat",
+        "dist": 1,
+        "text": "Keep books within reach of a seat"
+      },
+      {
+        "type": "near",
+        "a": "sleeping_cat",
+        "b": "tag:light",
+        "dist": 1,
+        "text": "The cat loves a warm light nearby"
+      },
+      {
+        "type": "near",
+        "a": "amber_lamp",
+        "b": "tag:seat",
+        "dist": 1,
+        "text": "An amber lamp beside a seat makes a reading spot"
+      },
+      {
+        "type": "near",
+        "a": "tag:table",
+        "b": "tag:seat",
+        "dist": 1,
+        "text": "Keep a little table within reach of a seat"
+      },
+      {
+        "type": "on",
+        "a": "book_stack",
+        "b": "tag:table",
+        "text": "Stack the books on a table"
+      }
+    ]
+  },
+  "loft": {
+    "id": "loft",
+    "name": "My Loft",
+    "size": 8,
+    "wallHeight": 4,
+    "theme": "day",
+    "floors": [
+      {
+        "id": "main",
+        "name": "Main Loft",
+        "icon": "🛋"
+      },
+      {
+        "id": "bedroom",
+        "name": "Cozy Bedroom",
+        "icon": "🛏",
+        "theme": "day",
+        "palettes": {
+          "day": {
+            "wallL": "#FBF3E4",
+            "wallR": "#F4E8D2",
+            "wainscot": "#D9B48C",
+            "trim": "#9C6E4E",
+            "floor": "#C99A70",
+            "golden": "255,196,130",
+            "goldenK": 0.22
+          },
+          "night": {
+            "wallL": "#4A3F3A",
+            "wallR": "#41372F",
+            "wainscot": "#352C25",
+            "trim": "#2A221D",
+            "floor": "#8C6A50"
+          }
+        }
+      },
+      {
+        "id": "terrace",
+        "name": "Skyline Terrace",
+        "icon": "🌆",
+        "theme": "night",
+        "seasonalEffect": "fairy_lights",
+        "palettes": {
+          "day": {
+            "wallL": "#E3E6F0",
+            "wallR": "#D8DCE8",
+            "wainscot": "#A9C49A",
+            "trim": "#4A5675",
+            "floor": "#C9BBA5",
+            "golden": "235,190,220",
+            "goldenK": 0.2
+          },
+          "night": {
+            "wallL": "#323C5C",
+            "wallR": "#2B3450",
+            "wainscot": "#4F6650",
+            "trim": "#1F2640",
+            "floor": "#6E6A78"
+          }
+        }
+      }
+    ]
+  },
+  "bonus": [
+    {
+      "id": "bonus_morning_tea",
+      "name": "Morning Tea Balcony",
+      "size": 6,
+      "wallHeight": 4,
+      "theme": "day",
+      "seasonalEffect": "autumn_leaves",
+      "blurb": "Soft cream light, sage cushions and the first cup of the day.",
+      "palette": {
+        "wallL": "#FBF4E6",
+        "wallR": "#F3EAD7",
+        "wainscot": "#B9CDB1",
+        "trim": "#8FA98B",
+        "floor": "#E4C7A6",
+        "golden": "255,214,150",
+        "goldenK": 0.18
+      },
+      "anchors": [
+        {
+          "itemId": "sunrise_rug",
+          "x": 1,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "balcony_window",
+          "wall": "L",
+          "u": 2,
+          "v": 1
+        }
+      ],
+      "items": [
+        {
+          "itemId": "linen_armchair",
+          "hintText": "Pull the armchair into the morning light"
+        },
+        {
+          "itemId": "sage_side_table"
+        },
+        {
+          "itemId": "coffee_table"
+        },
+        {
+          "itemId": "morning_mug",
+          "hintText": "A warm mug for the first sip"
+        },
+        {
+          "itemId": "daisy_pot"
+        },
+        {
+          "itemId": "potted_plant"
+        },
+        {
+          "itemId": "hanging_plant"
+        },
+        {
+          "itemId": "floor_cushion"
+        },
+        {
+          "itemId": "perched_bird",
+          "hintText": "A little songbird drops by: give it a perch on a table"
+        }
+      ],
+      "harmony": [
+        {
+          "type": "onRug",
+          "a": "linen_armchair",
+          "text": "Settle the armchair on the sunrise rug"
+        },
+        {
+          "type": "on",
+          "a": "morning_mug",
+          "b": "sage_side_table",
+          "text": "Morning tea goes on the little sage table"
+        },
+        {
+          "type": "near",
+          "a": "potted_plant",
+          "b": "tag:window",
+          "dist": 1,
+          "text": "Give the fiddle leaf a spot by the window"
+        }
+      ],
+      "preview": [
+        {
+          "itemId": "sunrise_rug",
+          "x": 1,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "balcony_window",
+          "wall": "L",
+          "u": 2,
+          "v": 1
+        },
+        {
+          "itemId": "linen_armchair",
+          "x": 2,
+          "y": 3,
+          "rot": 0
+        },
+        {
+          "itemId": "sage_side_table",
+          "x": 3,
+          "y": 3,
+          "rot": 0
+        },
+        {
+          "itemId": "morning_mug",
+          "parentIndex": 3,
+          "cx": 0,
+          "cy": 0
+        },
+        {
+          "itemId": "potted_plant",
+          "x": 0,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "stool",
+          "x": 4,
+          "y": 1,
+          "rot": 0
+        },
+        {
+          "itemId": "daisy_pot",
+          "parentIndex": 6,
+          "cx": 0,
+          "cy": 0
+        },
+        {
+          "itemId": "hanging_plant",
+          "wall": "R",
+          "u": 3,
+          "v": 2
+        },
+        {
+          "itemId": "floor_cushion",
+          "x": 1,
+          "y": 4,
+          "rot": 0
+        }
+      ]
+    },
+    {
+      "id": "bonus_quiet_study",
+      "name": "Quiet Study Corner",
+      "size": 7,
+      "wallHeight": 4,
+      "theme": "day",
+      "seasonalEffect": "rainy_window",
+      "blurb": "Warm oak, an amber lamp and a ticking clock over the desk.",
+      "palette": {
+        "wallL": "#F1DEC0",
+        "wallR": "#E8D1AE",
+        "wainscot": "#B98B5E",
+        "trim": "#8A5F45",
+        "floor": "#C99B72",
+        "golden": "255,170,80",
+        "goldenK": 0.26
+      },
+      "anchors": [
+        {
+          "itemId": "amber_rug",
+          "x": 2,
+          "y": 3,
+          "rot": 0
+        },
+        {
+          "itemId": "window",
+          "wall": "R",
+          "u": 4,
+          "v": 1
+        }
+      ],
+      "items": [
+        {
+          "itemId": "oak_desk",
+          "hintText": "Find the desk a quiet wall"
+        },
+        {
+          "itemId": "bookshelf"
+        },
+        {
+          "itemId": "amber_lamp"
+        },
+        {
+          "itemId": "leather_armchair"
+        },
+        {
+          "itemId": "side_table"
+        },
+        {
+          "itemId": "study_mug"
+        },
+        {
+          "itemId": "book_stack"
+        },
+        {
+          "itemId": "candle"
+        },
+        {
+          "itemId": "study_clock"
+        },
+        {
+          "itemId": "ginger_tabby",
+          "hintText": "The tabby wants a warm spot near the lamp"
+        }
+      ],
+      "harmony": [
+        {
+          "type": "near",
+          "a": "amber_lamp",
+          "b": "oak_desk",
+          "dist": 1,
+          "text": "Light the desk with the amber lamp"
+        },
+        {
+          "type": "on",
+          "a": "study_mug",
+          "b": "oak_desk",
+          "text": "Keep the cocoa within reach on the desk"
+        },
+        {
+          "type": "wallAbove",
+          "a": "study_clock",
+          "b": "oak_desk",
+          "text": "Hang the clock above the desk"
+        }
+      ],
+      "preview": [
+        {
+          "itemId": "amber_rug",
+          "x": 2,
+          "y": 3,
+          "rot": 0
+        },
+        {
+          "itemId": "window",
+          "wall": "R",
+          "u": 4,
+          "v": 1
+        },
+        {
+          "itemId": "oak_desk",
+          "x": 1,
+          "y": 0,
+          "rot": 0
+        },
+        {
+          "itemId": "study_mug",
+          "parentIndex": 2,
+          "cx": 0,
+          "cy": 0
+        },
+        {
+          "itemId": "book_stack",
+          "parentIndex": 2,
+          "cx": 1,
+          "cy": 0
+        },
+        {
+          "itemId": "study_clock",
+          "wall": "R",
+          "u": 1,
+          "v": 2
+        },
+        {
+          "itemId": "amber_lamp",
+          "x": 3,
+          "y": 0,
+          "rot": 0
+        },
+        {
+          "itemId": "leather_armchair",
+          "x": 3,
+          "y": 3,
+          "rot": 0
+        },
+        {
+          "itemId": "bookshelf",
+          "x": 0,
+          "y": 4,
+          "rot": 1
+        },
+        {
+          "itemId": "side_table",
+          "x": 4,
+          "y": 3,
+          "rot": 0
+        },
+        {
+          "itemId": "candle",
+          "parentIndex": 9,
+          "cx": 0,
+          "cy": 0
+        }
+      ]
+    }
+  ],
+  "stampRewards": [
+    {
+      "at": 3,
+      "itemId": "grandfather_clock"
+    },
+    {
+      "at": 7,
+      "itemId": "quilt_rug"
+    },
+    {
+      "at": 14,
+      "itemId": "gramophone"
+    }
+  ],
+  "bundles": [
+    {
+      "id": "bundle_rainy_tokyo_cafe",
+      "label": "Starter Cozy Bundle",
+      "name": "Rainy Tokyo Café",
+      "blurb": "Rain on the glass, matcha on the counter, a lantern humming softly.",
+      "price": 150,
+      "theme": "night",
+      "items": [
+        "cafe_counter",
+        "matcha_set",
+        "paper_lantern",
+        "rain_window",
+        "noren_curtain",
+        "bonsai"
+      ],
+      "preview": [
+        {
+          "itemId": "rain_window",
+          "wall": "L",
+          "u": 1,
+          "v": 1
+        },
+        {
+          "itemId": "noren_curtain",
+          "wall": "R",
+          "u": 1,
+          "v": 2
+        },
+        {
+          "itemId": "paper_lantern",
+          "wall": "R",
+          "u": 3,
+          "v": 2
+        },
+        {
+          "itemId": "cafe_counter",
+          "x": 1,
+          "y": 0,
+          "rot": 0
+        },
+        {
+          "itemId": "matcha_set",
+          "parentIndex": 3,
+          "cx": 0,
+          "cy": 0
+        },
+        {
+          "itemId": "bonsai",
+          "parentIndex": 3,
+          "cx": 1,
+          "cy": 0
+        }
+      ],
+      "room": {
+        "id": "theme_rainy_tokyo_cafe",
+        "name": "Rainy Tokyo Café",
+        "size": 6,
+        "wallHeight": 4,
+        "theme": "night",
+        "seasonalEffect": "rainy_window",
+        "palette": {
+          "wallL": "#E9DCC8",
+          "wallR": "#DFCFB6",
+          "wainscot": "#8A5F45",
+          "trim": "#6E4A35",
+          "floor": "#B98D68",
+          "golden": "255,170,120"
+        },
+        "anchors": [
+          {
+            "itemId": "rain_window",
+            "wall": "L",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "itemId": "woven_rug",
+            "x": 2,
+            "y": 2,
+            "rot": 0
+          }
+        ],
+        "items": [
+          {
+            "itemId": "cafe_counter"
+          },
+          {
+            "itemId": "coffee_table"
+          },
+          {
+            "itemId": "floor_cushion"
+          },
+          {
+            "itemId": "matcha_set"
+          },
+          {
+            "itemId": "bonsai"
+          },
+          {
+            "itemId": "teacup"
+          },
+          {
+            "itemId": "candle"
+          },
+          {
+            "itemId": "paper_lantern"
+          },
+          {
+            "itemId": "noren_curtain"
+          }
+        ],
+        "harmony": [
+          {
+            "type": "on",
+            "a": "matcha_set",
+            "b": "cafe_counter",
+            "text": "Whisk the matcha right on the café counter"
+          },
+          {
+            "type": "wallAbove",
+            "a": "paper_lantern",
+            "b": "cafe_counter",
+            "text": "Hang the lantern over the counter"
+          },
+          {
+            "type": "onRug",
+            "a": "floor_cushion",
+            "text": "Tuck a cushion onto the rug"
+          }
+        ]
+      },
+      "heroes": [
+        "cafe_counter",
+        "matcha_set",
+        "paper_lantern",
+        "rain_window",
+        "noren_curtain",
+        "bonsai"
+      ]
+    },
+    {
+      "id": "bundle_forest_cabin",
+      "label": "Cozy Bundle",
+      "name": "Forest Cabin Weekend",
+      "blurb": "A crackling stove, plaid armchair and ferns from the trail.",
+      "price": 120,
+      "theme": "day",
+      "items": ["wood_stove", "plaid_armchair", "log_basket", "fern", "mushroom_lamp"],
+      "preview": [
+        {
+          "itemId": "wood_stove",
+          "x": 0,
+          "y": 0,
+          "rot": 0
+        },
+        {
+          "itemId": "log_basket",
+          "x": 1,
+          "y": 0,
+          "rot": 0
+        },
+        {
+          "itemId": "plaid_armchair",
+          "x": 2,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "fern",
+          "x": 0,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "stool",
+          "x": 3,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "mushroom_lamp",
+          "parentIndex": 4,
+          "cx": 0,
+          "cy": 0
+        }
+      ],
+      "room": {
+        "id": "theme_forest_cabin",
+        "name": "Forest Cabin Weekend",
+        "size": 6,
+        "wallHeight": 4,
+        "theme": "day",
+        "seasonalEffect": "autumn_leaves",
+        "palette": {
+          "wallL": "#E2C49E",
+          "wallR": "#D8B78E",
+          "wainscot": "#8A5F45",
+          "trim": "#6E4A35",
+          "floor": "#B48A64",
+          "golden": "255,160,80"
+        },
+        "anchors": [
+          {
+            "itemId": "window",
+            "wall": "L",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "itemId": "round_rug",
+            "x": 2,
+            "y": 2,
+            "rot": 0
+          }
+        ],
+        "items": [
+          {
+            "itemId": "wood_stove"
+          },
+          {
+            "itemId": "plaid_armchair"
+          },
+          {
+            "itemId": "log_basket"
+          },
+          {
+            "itemId": "fern"
+          },
+          {
+            "itemId": "stool"
+          },
+          {
+            "itemId": "side_table"
+          },
+          {
+            "itemId": "mushroom_lamp"
+          },
+          {
+            "itemId": "teacup"
+          }
+        ],
+        "harmony": [
+          {
+            "type": "near",
+            "a": "log_basket",
+            "b": "wood_stove",
+            "dist": 1,
+            "text": "Keep the logs beside the stove"
+          },
+          {
+            "type": "near",
+            "a": "plaid_armchair",
+            "b": "wood_stove",
+            "dist": 1,
+            "text": "Pull the plaid armchair up to the fire"
+          },
+          {
+            "type": "near",
+            "a": "fern",
+            "b": "tag:window",
+            "dist": 1,
+            "text": "The fern wants the window light"
+          }
+        ]
+      },
+      "heroes": ["wood_stove", "plaid_armchair", "log_basket", "fern", "mushroom_lamp"]
+    },
+    {
+      "id": "bundle_starlight_observatory",
+      "label": "Night Sky Bundle",
+      "name": "Starlight Observatory",
+      "blurb": "Twilight indigo, a brass telescope and a moon lamp that glows silver at Golden Hour.",
+      "price": 160,
+      "theme": "night",
+      "items": [
+        "telescope",
+        "star_globe",
+        "moon_lamp",
+        "constellation_art",
+        "twilight_desk",
+        "twilight_bookshelf",
+        "nebula_rug",
+        "velvet_armchair",
+        "observatory_window"
+      ],
+      "heroes": ["telescope", "star_globe", "moon_lamp", "constellation_art"],
+      "preview": [
+        {
+          "itemId": "observatory_window",
+          "wall": "L",
+          "u": 1,
+          "v": 1
+        },
+        {
+          "itemId": "constellation_art",
+          "wall": "R",
+          "u": 2,
+          "v": 1
+        },
+        {
+          "itemId": "nebula_rug",
+          "x": 0,
+          "y": 1,
+          "rot": 0
+        },
+        {
+          "itemId": "telescope",
+          "x": 1,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "twilight_desk",
+          "x": 2,
+          "y": 0,
+          "rot": 0
+        },
+        {
+          "itemId": "star_globe",
+          "parentIndex": 4,
+          "cx": 0,
+          "cy": 0
+        },
+        {
+          "itemId": "moon_lamp",
+          "parentIndex": 4,
+          "cx": 1,
+          "cy": 0
+        }
+      ],
+      "room": {
+        "id": "theme_starlight_observatory",
+        "name": "Starlight Observatory",
+        "size": 6,
+        "wallHeight": 4,
+        "theme": "night",
+        "seasonalEffect": "fairy_lights",
+        "palette": {
+          "wallL": "#3E4A6E",
+          "wallR": "#36405F",
+          "wainscot": "#2C354D",
+          "trim": "#C9A45C",
+          "floor": "#6E5E73",
+          "golden": "214,206,255",
+          "goldenK": 0.24
+        },
+        "anchors": [
+          {
+            "itemId": "observatory_window",
+            "wall": "L",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "itemId": "nebula_rug",
+            "x": 2,
+            "y": 2,
+            "rot": 0
+          }
+        ],
+        "items": [
+          {
+            "itemId": "telescope"
+          },
+          {
+            "itemId": "twilight_desk"
+          },
+          {
+            "itemId": "stool"
+          },
+          {
+            "itemId": "star_globe"
+          },
+          {
+            "itemId": "moon_lamp"
+          },
+          {
+            "itemId": "book_stack"
+          },
+          {
+            "itemId": "constellation_art"
+          },
+          {
+            "itemId": "twilight_bookshelf"
+          },
+          {
+            "itemId": "velvet_armchair"
+          }
+        ],
+        "harmony": [
+          {
+            "type": "near",
+            "a": "telescope",
+            "b": "tag:window",
+            "dist": 1,
+            "text": "Point the telescope out of the window"
+          },
+          {
+            "type": "on",
+            "a": "star_globe",
+            "b": "twilight_desk",
+            "text": "Set the star globe on the twilight desk"
+          },
+          {
+            "type": "onRug",
+            "a": "velvet_armchair",
+            "text": "Sink the velvet armchair into the nebula rug"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bundle_sunlit_greenhouse",
+      "label": "Garden Bundle",
+      "name": "Sunlit Greenhouse",
+      "blurb": "Sage and terracotta, a potting bench and trailing vines in airy golden daylight.",
+      "price": 140,
+      "theme": "day",
+      "items": [
+        "potting_bench",
+        "hanging_vine",
+        "watering_can",
+        "terracotta_cluster",
+        "garden_rug",
+        "greenhouse_window",
+        "bistro_table",
+        "clay_mug",
+        "herb_pot"
+      ],
+      "heroes": ["potting_bench", "hanging_vine", "watering_can", "terracotta_cluster"],
+      "preview": [
+        {
+          "itemId": "greenhouse_window",
+          "wall": "L",
+          "u": 1,
+          "v": 1
+        },
+        {
+          "itemId": "hanging_vine",
+          "wall": "R",
+          "u": 0,
+          "v": 1
+        },
+        {
+          "itemId": "garden_rug",
+          "x": 1,
+          "y": 1,
+          "rot": 0
+        },
+        {
+          "itemId": "potting_bench",
+          "x": 2,
+          "y": 0,
+          "rot": 0
+        },
+        {
+          "itemId": "watering_can",
+          "parentIndex": 3,
+          "cx": 0,
+          "cy": 0
+        },
+        {
+          "itemId": "herb_pot",
+          "parentIndex": 3,
+          "cx": 1,
+          "cy": 0
+        },
+        {
+          "itemId": "terracotta_cluster",
+          "x": 0,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "bistro_table",
+          "x": 2,
+          "y": 2,
+          "rot": 0
+        },
+        {
+          "itemId": "clay_mug",
+          "parentIndex": 7,
+          "cx": 0,
+          "cy": 0
+        }
+      ],
+      "room": {
+        "id": "theme_sunlit_greenhouse",
+        "name": "Sunlit Greenhouse",
+        "size": 6,
+        "wallHeight": 4,
+        "theme": "day",
+        "seasonalEffect": "none",
+        "palette": {
+          "wallL": "#EEF3E6",
+          "wallR": "#E3EBD8",
+          "wainscot": "#8FA98B",
+          "trim": "#D47A5E",
+          "floor": "#D9A487",
+          "golden": "255,222,140",
+          "goldenK": 0.2
+        },
+        "anchors": [
+          {
+            "itemId": "greenhouse_window",
+            "wall": "L",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "itemId": "garden_rug",
+            "x": 2,
+            "y": 2,
+            "rot": 0
+          }
+        ],
+        "items": [
+          {
+            "itemId": "potting_bench"
+          },
+          {
+            "itemId": "watering_can"
+          },
+          {
+            "itemId": "terracotta_cluster"
+          },
+          {
+            "itemId": "bistro_table"
+          },
+          {
+            "itemId": "clay_mug"
+          },
+          {
+            "itemId": "herb_pot"
+          },
+          {
+            "itemId": "hanging_vine"
+          },
+          {
+            "itemId": "potted_plant"
+          }
+        ],
+        "harmony": [
+          {
+            "type": "on",
+            "a": "watering_can",
+            "b": "potting_bench",
+            "text": "Rest the watering can on the potting bench"
+          },
+          {
+            "type": "near",
+            "a": "terracotta_cluster",
+            "b": "tag:window",
+            "dist": 1,
+            "text": "Sun-loving pots belong by the glass"
+          },
+          {
+            "type": "on",
+            "a": "clay_mug",
+            "b": "bistro_table",
+            "text": "Tea break at the bistro table"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#FAF5EE" />
+    <title>Pocket Nook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="bg"></canvas>
+      <canvas id="room"></canvas>
+
+      <div id="roomLabel" class="hidden">
+        <span id="roomName"></span><span id="roomStars"></span>
+      </div>
+      <div id="floorBar" class="hidden" role="group" aria-label="My Loft floors"></div>
+      <div id="hintBubble" class="hidden"></div>
+
+      <div id="titleCard">
+        <h1>Pocket Nook</h1>
+        <p>a tiny room, waiting for you</p>
+      </div>
+
+      <aside id="dock">
+        <nav id="nav"></nav>
+        <button id="parcel" class="parcel pulse" aria-label="Cardboard parcel box">
+          <div class="box-art">
+            <div class="box-lid"></div>
+            <div class="box-body"><div class="box-tape"></div></div>
+          </div>
+          <div class="parcel-text">
+            <strong id="parcelLabel">Tap to unpack</strong><span id="parcelCount"></span>
+          </div>
+        </button>
+        <button
+          id="picksCta"
+          class="shop-cta picks-cta hidden"
+          type="button"
+          title="Community Picks: 3 ways to arrange today's room"
+        >
+          <span class="picks-ico">👀</span
+          ><span class="cta-text"
+            ><strong>See 3 Nooks</strong><small>Community Picks for today's room</small></span
+          >
+        </button>
+        <section id="trayWrap">
+          <div class="tray-head"><span>Item Tray</span><span id="trayHint"></span></div>
+          <div id="tray"></div>
+        </section>
+        <div id="hints" class="hidden">
+          <button id="hintsPill">✨ Harmony Hints</button>
+          <ul id="hintsList" class="hidden"></ul>
+        </div>
+        <button
+          id="bonusCta"
+          class="shop-cta bonus-cta hidden"
+          type="button"
+          title="Free extra rooms to decorate"
+        ></button>
+        <button
+          id="shopCta"
+          class="shop-cta hidden"
+          type="button"
+          title="Browse new room bundles"
+        ></button>
+        <button id="completeBtn" disabled>Complete Nook</button>
+      </aside>
+
+      <canvas id="fx"></canvas>
+      <div id="toast" class="hidden"></div>
+      <div id="modal" class="hidden"><div class="card" id="modalCard"></div></div>
+
+      <div id="rotateOverlay">
+        <div class="rot-phone"></div>
+        <p>Rotate to landscape for the best view</p>
+        <button id="playAnyway" type="button">Play anyway</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
